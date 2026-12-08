@@ -79,21 +79,17 @@ dependencies {
         }
     }
 
-    compileOnly(
-            "com.iamkaf.liteminer:liteminer-common:${multiloader.requiredProperty("dependencies.liteminer")}"
-    ) {
+    compileOnly(catalog.findLibrary("liteminer").get()) {
         isTransitive = false
     }
 
     if (withLiteminer.get()) {
-        val liteminer = add(
-                runtimeConfiguration,
-                "com.iamkaf.liteminer:liteminer-fabric:${multiloader.requiredProperty("dependencies.liteminer")}"
-        )
         // Open Parties and Claims is optional for Liteminer, and it needs a Forge Config API Port that
         // the obfuscated development runtime does not provide.
-        if (liteminer is ExternalModuleDependency && multiloader.optionalProperty("dependencies.liteminer-without-opac") != null) {
-            liteminer.exclude(mapOf("group" to "xaero.pac"))
+        dependencies.addProvider<MinimalExternalModuleDependency, ExternalModuleDependency>(runtimeConfiguration, catalog.findLibrary("liteminer-fabric").get()) {
+            if (multiloader.optionalProperty("dependencies.liteminer-without-opac") != null) {
+                exclude(mapOf("group" to "xaero.pac"))
+            }
         }
     }
 

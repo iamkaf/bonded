@@ -66,16 +66,12 @@ dependencies {
         }
     }
 
-    compileOnly(
-            "com.iamkaf.liteminer:liteminer-common:${multiloader.requiredProperty("dependencies.liteminer")}"
-    ) {
+    compileOnly(catalog.findLibrary("liteminer").get()) {
         isTransitive = false
     }
 
     if (withLiteminer.get()) {
-        runtimeOnly(
-                "com.iamkaf.liteminer:liteminer-neoforge:${multiloader.requiredProperty("dependencies.liteminer")}"
-        )
+        runtimeOnly(catalog.findLibrary("liteminer-neoforge").get())
     }
 
     if (withPatchouli.get() && patchouli.isPresent) {
