@@ -3,7 +3,6 @@ package com.iamkaf.bonded.mixin;
 import com.iamkaf.bonded.BondedClient;
 import com.iamkaf.bonded.util.MaxDamageModifiers;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,9 +23,8 @@ public abstract class GuiGraphicsExtractorMixin {
         GuiGraphicsExtractor graphics = (GuiGraphicsExtractor) (Object) this;
         int left = x + 2;
         int top = y + 13;
-        graphics.fill(RenderPipelines.GUI, left, top, left + BAR_WIDTH, top + 2, -16777216);
+        graphics.fill(left, top, left + BAR_WIDTH, top + 2, -16777216);
         graphics.fill(
-                RenderPipelines.GUI,
                 left,
                 top,
                 left + MaxDamageModifiers.getBaseDurabilityBarWidth(itemStack, BAR_WIDTH),
@@ -36,7 +34,6 @@ public abstract class GuiGraphicsExtractorMixin {
         int pinkWidth = MaxDamageModifiers.getOverRepairBarWidth(itemStack, BAR_WIDTH);
         if (pinkWidth > 0) {
             graphics.fill(
-                    RenderPipelines.GUI,
                     left,
                     top,
                     left + pinkWidth,

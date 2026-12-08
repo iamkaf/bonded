@@ -148,7 +148,12 @@ public class RepairBenchBlock extends Block {
                 player.getX(),
                 player.getY(),
                 player.getZ(),
+                // 26.4 groups block sounds into sets.
+                //? if >=26.4 {
+                /*SoundEvents.ANVIL.placeSound().orElseThrow().value(),
+                *///?} else {
                 SoundEvents.ANVIL_PLACE,
+                //?}
                 SoundSource.BLOCKS
         );
         if (level instanceof ServerLevel serverLevel) {

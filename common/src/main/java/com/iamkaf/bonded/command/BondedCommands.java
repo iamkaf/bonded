@@ -7,7 +7,7 @@ import com.iamkaf.bonded.api.event.GameEvents;
 import com.iamkaf.bonded.component.ItemLevelContainer;
 import com.iamkaf.bonded.registry.DataComponents;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -59,10 +59,7 @@ public final class BondedCommands {
 
     private static LiteralArgumentBuilder<CommandSourceStack> createExperienceCommand(String name) {
         return Commands.literal(name)
-                //? if >=1.21.2
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                //? if <1.21.2
-                /*.requires(source -> source.hasPermission(2))*/
+                .requires(CommandCompat.gamemasters())
                 .then(createAddCommand())
                 .then(createSetCommand())
                 .then(createQueryCommand());
@@ -71,7 +68,7 @@ public final class BondedCommands {
     private static LiteralArgumentBuilder<CommandSourceStack> createAddCommand() {
         return Commands.literal("add")
                 .then(Commands.argument("target", EntityArgument.players())
-                        .then(createAmountCommand("amount", IntegerArgumentType.integer(), Type.POINTS, BondedCommands::addItemExperience))
+                        .then(createAmountCommand("amount", CommandCompat.integer(), Type.POINTS, BondedCommands::addItemExperience))
                 );
     }
 
@@ -81,25 +78,25 @@ public final class BondedCommands {
                         .then(
                                 ((RequiredArgumentBuilder<CommandSourceStack, Integer>) Commands.argument(
                                         "amount",
-                                        IntegerArgumentType.integer(0)
+                                        CommandCompat.integer(0)
                                 ).executes(context -> setExperience(
                                         context.getSource(),
                                         EntityArgument.getPlayers(context, "target"),
-                                        IntegerArgumentType.getInteger(context, "amount"),
+                                        CommandCompat.getInteger(context, "amount"),
                                         Type.POINTS
                                 )))
                                         .then(Commands.literal("points")
                                                 .executes(context -> setExperience(
                                                         context.getSource(),
                                                         EntityArgument.getPlayers(context, "target"),
-                                                        IntegerArgumentType.getInteger(context, "amount"),
+                                                        CommandCompat.getInteger(context, "amount"),
                                                         Type.POINTS
                                                 )))
                                         .then(Commands.literal("levels")
                                                 .executes(context -> setExperience(
                                                         context.getSource(),
                                                         EntityArgument.getPlayers(context, "target"),
-                                                        IntegerArgumentType.getInteger(context, "amount"),
+                                                        CommandCompat.getInteger(context, "amount"),
                                                         Type.LEVELS
                                                 )))
                         ));
@@ -124,7 +121,7 @@ public final class BondedCommands {
 
     private static RequiredArgumentBuilder<CommandSourceStack, Integer> createAmountCommand(
             String name,
-            IntegerArgumentType argumentType,
+            ArgumentType<Integer> argumentType,
             Type defaultType,
             ExperienceOperation operation
     ) {
@@ -132,21 +129,21 @@ public final class BondedCommands {
                 .executes(context -> operation.run(
                         context.getSource(),
                         EntityArgument.getPlayers(context, "target"),
-                        IntegerArgumentType.getInteger(context, name),
+                        CommandCompat.getInteger(context, name),
                         defaultType
                 )))
                 .then(Commands.literal("points")
                         .executes(context -> operation.run(
                                 context.getSource(),
                                 EntityArgument.getPlayers(context, "target"),
-                                IntegerArgumentType.getInteger(context, name),
+                                CommandCompat.getInteger(context, name),
                                 Type.POINTS
                         )))
                 .then(Commands.literal("levels")
                         .executes(context -> operation.run(
                                 context.getSource(),
                                 EntityArgument.getPlayers(context, "target"),
-                                IntegerArgumentType.getInteger(context, name),
+                                CommandCompat.getInteger(context, name),
                                 Type.LEVELS
                         )));
     }

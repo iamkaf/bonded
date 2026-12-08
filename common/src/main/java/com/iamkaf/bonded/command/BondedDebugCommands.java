@@ -7,8 +7,6 @@ import com.iamkaf.bonded.network.BondedNetworking;
 import com.iamkaf.bonded.rules.BondedRules;
 import com.iamkaf.bonded.rules.GearRule;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
@@ -46,16 +44,16 @@ public final class BondedDebugCommands {
                         .then(Commands.literal("preview-remote-view")
                                 .executes(context -> previewRemoteRules(context.getSource())))
                         .then(Commands.literal("user-count")
-                                .then(Commands.argument("expected", IntegerArgumentType.integer(0))
+                                .then(Commands.argument("expected", CommandCompat.integer(0))
                                         .executes(context -> verifyUserRuleCount(
                                                 context.getSource(),
-                                                IntegerArgumentType.getInteger(context, "expected")
+                                                CommandCompat.getInteger(context, "expected")
                                         ))))
                         .then(Commands.literal("active-user-count")
-                                .then(Commands.argument("expected", IntegerArgumentType.integer(0))
+                                .then(Commands.argument("expected", CommandCompat.integer(0))
                                         .executes(context -> verifyActiveUserRuleCount(
                                                 context.getSource(),
-                                                IntegerArgumentType.getInteger(context, "expected")
+                                                CommandCompat.getInteger(context, "expected")
                                         )))))
                 .then(Commands.literal("swimming")
                         .then(Commands.literal("start")
@@ -65,10 +63,10 @@ public final class BondedDebugCommands {
                 .then(Commands.literal("attack-one-health-target")
                         .executes(context -> attackOneHealthTarget(context.getSource())))
                 .then(Commands.literal("critical-chance")
-                        .then(Commands.argument("chance", DoubleArgumentType.doubleArg(0.0D, 1.0D))
+                        .then(Commands.argument("chance", CommandCompat.doubleArg(0.0D, 1.0D))
                                 .executes(context -> setCriticalChance(
                                         context.getSource(),
-                                        DoubleArgumentType.getDouble(context, "chance")
+                                        CommandCompat.getDouble(context, "chance")
                                 ))));
     }
 

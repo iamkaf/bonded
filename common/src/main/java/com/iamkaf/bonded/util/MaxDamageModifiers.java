@@ -178,9 +178,8 @@ public final class MaxDamageModifiers {
         }
 
         int baseDamage = Math.max(0, getStoredDamage(stack) - getOverRepairAmount(stack));
-        return Mth.clamp(Math.round((float) totalBarWidth - (float) baseDamage * totalBarWidth / (float) baseMaxDamage),
-                0,
-                totalBarWidth);
+        int width = Math.round((float) totalBarWidth - (float) baseDamage * totalBarWidth / (float) baseMaxDamage);
+        return Math.max(0, Math.min(totalBarWidth, width));
     }
 
     public static int getBaseDurabilityBarColor(ItemStack stack) {

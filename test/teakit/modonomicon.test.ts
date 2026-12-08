@@ -159,6 +159,7 @@ describe("Modonomicon field guide", () => {
       target: {
         minecraft: ">=26.1.2",
         loader: ["fabric"],
+        mods: "modonomicon",
       },
     },
     async (ctx) => {

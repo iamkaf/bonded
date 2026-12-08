@@ -28,6 +28,10 @@ public abstract class ItemStackMixin {
     private int bonded$equipmentDamageBeforeBreak;
     @Unique
     private boolean bonded$insideDamageApplication;
+    @Unique
+    private ItemStack bonded$stackBeforeDirectBreakDamage;
+    @Unique
+    private int bonded$directDamageBeforeBreak;
 
     //? if >=1.21.2 {
     @Inject(method = "isValidRepairItem", at = @At("HEAD"), cancellable = true)
@@ -87,6 +91,12 @@ public abstract class ItemStackMixin {
     private void bonded$captureStackDamageApplication(int amount, ServerLevel level, @Nullable ServerPlayer player,
             Consumer<Item> onBreak, CallbackInfo ci) {
         bonded$insideDamageApplication = true;
+        // Callers that skip the equipped-item overload, such as block transformers from 26.4, break gear here.
+        if (player != null && bonded$stackBeforeEquipmentBreakDamage == null) {
+            ItemStack stack = (ItemStack) (Object) this;
+            bonded$stackBeforeDirectBreakDamage = stack.copy();
+            bonded$directDamageBeforeBreak = stack.getDamageValue();
+        }
     }
 
     @Inject(
@@ -96,6 +106,12 @@ public abstract class ItemStackMixin {
     private void bonded$consumeOverRepairAfterDamage(int amount, ServerLevel level, @Nullable ServerPlayer player,
             Consumer<Item> onBreak, CallbackInfo ci) {
         ItemStack stack = (ItemStack) (Object) this;
+        if (player != null && bonded$stackBeforeDirectBreakDamage != null
+                && bonded$didBreakOrReachBreakDamage(stack, bonded$directDamageBeforeBreak)) {
+            ScrapDrops.dropFromBrokenGear(bonded$stackBeforeDirectBreakDamage, player);
+        }
+        bonded$stackBeforeDirectBreakDamage = null;
+        bonded$directDamageBeforeBreak = 0;
         MaxDamageModifiers.consumeOverRepairIfThresholdReached(stack);
         bonded$insideDamageApplication = false;
     }

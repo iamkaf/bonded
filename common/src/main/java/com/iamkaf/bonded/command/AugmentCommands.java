@@ -3,7 +3,6 @@ package com.iamkaf.bonded.command;
 import com.iamkaf.bonded.api.augment.Augment;
 import com.iamkaf.bonded.api.augment.AugmentApi;
 import com.iamkaf.bonded.api.augment.AugmentProgressResult;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -12,7 +11,12 @@ import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+//? if >=26.4 {
+/*import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
+*///?} else {
 import net.minecraft.commands.SharedSuggestionProvider;
+//?}
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.network.chat.Component;
@@ -39,10 +43,7 @@ final class AugmentCommands {
 
     static LiteralArgumentBuilder<CommandSourceStack> create() {
         return Commands.literal("augment")
-                //? if >=1.21.2
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                //? if <1.21.2
-                /*.requires(source -> source.hasPermission(2))*/
+                .requires(CommandCompat.gamemasters())
                 .then(createQuery())
                 .then(createChange("add", false, 1))
                 .then(createChange("set", true, 0));
@@ -63,16 +64,24 @@ final class AugmentCommands {
         return Commands.literal(name)
                 .then(Commands.argument("target", EntityArgument.player())
                         .then(augmentArgument()
-                                .then(Commands.argument("amount", IntegerArgumentType.integer(minimumAmount))
+                                .then(Commands.argument("amount", CommandCompat.integer(minimumAmount))
                                         .executes(context -> change(context, set)))));
     }
 
     private static RequiredArgumentBuilder<CommandSourceStack, Identifier> augmentArgument() {
         return Commands.argument("augment", IdentifierArgument.id())
+                // From 26.4 a custom suggestion must be wrapped as one the server answers.
+                //? if >=26.4 {
+                /*.suggests(SuggestionProviders.serverOnly((server, context, builder) -> SuggestionContext.suggestResource(
+                        AugmentApi.all().stream().map(Augment::id),
+                        builder
+                )));
+                *///?} else {
                 .suggests((context, builder) -> SharedSuggestionProvider.suggestResource(
                         AugmentApi.all().stream().map(Augment::id),
                         builder
                 ));
+                //?}
     }
 
     private static int query(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
@@ -95,7 +104,7 @@ final class AugmentCommands {
         ServerPlayer player = EntityArgument.getPlayer(context, "target");
         ItemStack stack = heldItem(player);
         Augment augment = resolve(IdentifierArgument.getId(context, "augment"));
-        int amount = IntegerArgumentType.getInteger(context, "amount");
+        int amount = CommandCompat.getInteger(context, "amount");
         AugmentProgressResult result = set
                 ? AugmentApi.setProgress(player, stack, augment, amount)
                 : AugmentApi.addProgress(player, stack, augment, amount);
