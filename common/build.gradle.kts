@@ -1,17 +1,11 @@
-import org.gradle.api.artifacts.VersionCatalog
-import org.gradle.api.artifacts.VersionCatalogsExtension
+import com.iamkaf.multiloader.support.MultiloaderProjectContext
 
 plugins {
     id("com.iamkaf.multiloader.common")
 }
 
-val catalog = mcCatalog()
-
-fun mcCatalog(): VersionCatalog {
-    val catalogs = extensions.getByType<VersionCatalogsExtension>()
-    val name = "libsMc${project.name.replace(".", "").replace("-", "")}"
-    return catalogs.named(name)
-}
+val multiloader = MultiloaderProjectContext.of(project)
+val catalog = multiloader.catalogFor()
 
 dependencies {
     compileOnly(catalog.findLibrary("liteminer").get()) {

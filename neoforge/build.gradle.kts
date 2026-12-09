@@ -1,14 +1,12 @@
 import com.iamkaf.multiloader.support.MultiloaderProjectContext
 import org.gradle.api.GradleException
-import org.gradle.api.artifacts.VersionCatalog
-import org.gradle.api.artifacts.VersionCatalogsExtension
 
 plugins {
     id("com.iamkaf.multiloader.neoforge")
 }
 
 val multiloader = MultiloaderProjectContext.of(project)
-val catalog = mcCatalog()
+val catalog = multiloader.catalogFor()
 val patchouli = catalog.findLibrary("patchouli-neoforge")
 val modonomicon = multiloader.optionalProperty("dependencies.modonomicon-neoforge")
 val withLiteminer = providers.systemProperty("bonded.withLiteminer")
@@ -42,12 +40,6 @@ if (unknownCompatFixtures.isNotEmpty()) {
             "Unknown Bonded compatibility fixtures: ${unknownCompatFixtures.sorted().joinToString(", ")}. " +
                     "Expected any of: ${knownCompatFixtures.sorted().joinToString(", ")}."
     )
-}
-
-fun mcCatalog(): VersionCatalog {
-    val catalogs = extensions.getByType<VersionCatalogsExtension>()
-    val name = "libsMc${project.name.replace(".", "").replace("-", "")}"
-    return catalogs.named(name)
 }
 
 dependencies {

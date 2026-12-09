@@ -1,14 +1,12 @@
 import com.iamkaf.multiloader.support.MultiloaderProjectContext
 import org.gradle.api.GradleException
-import org.gradle.api.artifacts.VersionCatalog
-import org.gradle.api.artifacts.VersionCatalogsExtension
 
 plugins {
     id("com.iamkaf.multiloader.forge")
 }
 
 val multiloader = MultiloaderProjectContext.of(project)
-val catalog = mcCatalog()
+val catalog = multiloader.catalogFor()
 val modonomicon = multiloader.optionalProperty("dependencies.modonomicon-forge")
 val withLiteminer = providers.systemProperty("bonded.withLiteminer")
         .orElse(providers.gradleProperty("bonded.withLiteminer"))
@@ -37,12 +35,6 @@ if (unknownCompatFixtures.isNotEmpty()) {
             "Unknown Bonded compatibility fixtures: ${unknownCompatFixtures.sorted().joinToString(", ")}. " +
                     "Expected any of: ${knownCompatFixtures.sorted().joinToString(", ")}."
     )
-}
-
-fun mcCatalog(): VersionCatalog {
-    val catalogs = extensions.getByType<VersionCatalogsExtension>()
-    val name = "libsMc${project.name.replace(".", "").replace("-", "")}"
-    return catalogs.named(name)
 }
 
 dependencies {
