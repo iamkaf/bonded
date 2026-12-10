@@ -19,7 +19,7 @@ describe.configure({
 });
 
 describe("Bonded Liteminer integration", () => {
-  test("awards the exact diminishing experience curve for vein-mined blocks", async (ctx) => {
+  test("awards the exact diminishing experience curve for vein-mined blocks", { target: { mods: "liteminer" } }, async (ctx) => {
     const min = { x: -2, y: 69, z: -2 };
     const max = { x: 5, y: 74, z: 8 };
     const cases = [
