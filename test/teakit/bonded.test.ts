@@ -134,12 +134,12 @@ describe("Bonded gameplay", () => {
       await ctx.commands.batch([
         "/clear @s",
         "/gamemode survival @s",
-        "/tp @s 0 72 0",
         "/fill -3 70 -3 4 70 3 minecraft:stone replace",
         "/fill -3 71 -3 4 76 3 minecraft:air replace",
         "/setblock 0 71 0 bonded:repair_bench",
         "/setblock 1 71 0 minecraft:barrel",
         "/item replace block 1 71 0 container.0 with minecraft:iron_ingot 1",
+        "/tp @s 0 72 0",
       ]);
       await expectBlock(ctx, { x: 0, y: 71, z: 0 }, "bonded:repair_bench", 3000);
       await ctx.commands.run("/item replace entity @s weapon.mainhand with minecraft:iron_shovel[minecraft:damage=49]");
@@ -168,10 +168,10 @@ describe("Bonded gameplay", () => {
       await ctx.commands.batch([
         "/clear @s",
         "/gamemode survival @s",
-        "/tp @s 0 72 0",
         "/fill -3 70 -3 3 70 3 minecraft:stone replace",
         "/fill -3 71 -3 3 76 3 minecraft:air replace",
         "/setblock 0 71 0 bonded:repair_bench",
+        "/tp @s 0 72 0",
       ]);
       await expectBlock(ctx, { x: 0, y: 71, z: 0 }, "bonded:repair_bench", 3000);
       await ctx.commands.batch([
@@ -201,12 +201,12 @@ describe("Bonded gameplay", () => {
       await ctx.commands.batch([
         "/clear @s",
         "/gamemode survival @s",
-        "/tp @s 0 72 0",
         "/fill -3 70 -3 4 70 3 minecraft:stone replace",
         "/fill -3 71 -3 4 76 3 minecraft:air replace",
         "/setblock 0 71 0 bonded:repair_bench",
         "/setblock 1 71 0 minecraft:barrel",
         "/item replace block 1 71 0 container.0 with minecraft:iron_ingot 8",
+        "/tp @s 0 72 0",
       ]);
       await expectBlock(ctx, { x: 0, y: 71, z: 0 }, "bonded:repair_bench", 3000);
       await ctx.commands.run("/item replace entity @s weapon.mainhand with minecraft:iron_shovel[minecraft:damage=1]");
@@ -238,10 +238,10 @@ describe("Bonded gameplay", () => {
       await ctx.commands.batch([
         "/clear @s",
         "/gamemode survival @s",
-        "/tp @s 0 72 0",
         "/fill -3 70 -3 3 70 3 minecraft:stone replace",
         "/fill -3 71 -3 3 76 3 minecraft:air replace",
         "/setblock 0 71 0 bonded:repair_bench",
+        "/tp @s 0 72 0",
       ]);
       await expectBlock(ctx, { x: 0, y: 71, z: 0 }, "bonded:repair_bench", 3000);
       await ctx.commands.batch([
@@ -269,11 +269,11 @@ describe("Bonded gameplay", () => {
       await ctx.commands.batch([
         "/clear @s",
         "/gamemode survival @s",
-        "/tp @s 0 72 0",
         "/fill -3 70 -3 4 70 3 minecraft:stone replace",
         "/fill -3 71 -3 4 76 3 minecraft:air replace",
         "/setblock 0 71 0 bonded:repair_bench",
         "/setblock 2 71 0 bonded:tool_bench",
+        "/tp @s 0 72 0",
       ]);
       await expectBlock(ctx, { x: 0, y: 71, z: 0 }, "bonded:repair_bench", 3000);
       await expectBlock(ctx, { x: 2, y: 71, z: 0 }, "bonded:tool_bench", 3000);
@@ -300,9 +300,9 @@ describe("Bonded gameplay", () => {
       await ctx.commands.batch([
         "/clear @s",
         "/gamemode survival @s",
-        "/tp @s 0 72 0",
         "/fill -2 71 -2 4 75 2 minecraft:air replace",
         "/fill -2 70 -2 4 70 2 minecraft:stone replace",
+        "/tp @s 0 72 0",
         "/item replace entity @s weapon.mainhand with minecraft:iron_shovel[minecraft:damage=299,minecraft:max_damage=650,bonded:item_level={level:4,maxExperience:100,experience:96,bond:1116},bonded:applied_bonuses={bonuses:[\"bonded:durability_500\",\"bonded:durability_1000\"]},bonded:max_damage_modifiers={base_max_damage:250,modifiers:[{amount:50.0d,id:\"bonded:durability_500\",operation:\"add_value\"},{amount:50.0d,id:\"bonded:durability_1000\",operation:\"add_value\"},{amount:300.0d,id:\"bonded:over_repair\",operation:\"add_value\"}]}]",
       ]);
       await expectPlayerItem(ctx, {"id":"minecraft:iron_shovel","slot":0,"damage":299});
@@ -350,9 +350,9 @@ describe("Bonded gameplay", () => {
       await ctx.commands.batch([
         "/clear @s",
         "/gamemode survival @s",
-        "/tp @s 0 72 0",
         "/fill -2 70 -2 2 70 2 minecraft:stone replace",
         "/fill -2 71 -2 2 74 2 minecraft:air replace",
+        "/tp @s 0 72 0",
         "/item replace entity @s weapon.mainhand with minecraft:iron_shovel[minecraft:damage=251,minecraft:max_damage=650,minecraft:enchantments={\"minecraft:efficiency\":5},bonded:item_level={level:4,maxExperience:100,experience:40,bond:1000},bonded:applied_bonuses={bonuses:[\"bonded:durability_500\",\"bonded:durability_1000\",\"bonded:dig_speed_1000\"]},bonded:max_damage_modifiers={base_max_damage:250,modifiers:[{amount:300.0d,id:\"bonded:over_repair\",operation:\"add_value\"},{amount:50.0d,id:\"bonded:durability_500\",operation:\"add_value\"},{amount:50.0d,id:\"bonded:durability_1000\",operation:\"add_value\"}]}]",
       ]);
       await expectPlayerItem(ctx, {"id":"minecraft:iron_shovel","slot":0,"damage":251,"maxDamage":650});
@@ -378,11 +378,11 @@ describe("Bonded gameplay", () => {
       await ctx.commands.batch([
         "/clear @s",
         "/gamemode survival @s",
-        "/tp @s 0 72 0",
         "/fill -3 70 -3 8 70 3 minecraft:stone replace",
         "/fill -3 71 -3 8 76 3 minecraft:air replace",
         "/setblock 0 71 0 bonded:repair_bench",
         "/setblock 2 71 0 bonded:tool_bench",
+        "/tp @s 0 72 0",
       ]);
       await expectBlock(ctx, { x: 0, y: 71, z: 0 }, "bonded:repair_bench", 3000);
       await expectBlock(ctx, { x: 2, y: 71, z: 0 }, "bonded:tool_bench", 3000);
@@ -462,10 +462,10 @@ describe("Bonded gameplay", () => {
       await ctx.commands.batch([
         "/clear @s",
         "/gamemode survival @s",
-        "/tp @s 0 72 0",
         "/fill -3 70 -3 3 70 3 minecraft:stone replace",
         "/fill -3 71 -3 3 76 3 minecraft:air replace",
         "/setblock 0 71 0 bonded:repair_bench",
+        "/tp @s 0 72 0",
       ]);
       await expectBlock(ctx, { x: 0, y: 71, z: 0 }, "bonded:repair_bench", 3000);
       await ctx.commands.batch([
@@ -513,10 +513,10 @@ describe("Bonded gameplay", () => {
       await ctx.commands.batch([
         "/clear @s",
         "/gamemode survival @s",
-        "/tp @s 0 72 0",
         "/fill -3 70 -3 3 70 3 minecraft:stone replace",
         "/fill -3 71 -3 3 76 3 minecraft:air replace",
         "/setblock 0 71 0 bonded:repair_bench",
+        "/tp @s 0 72 0",
       ]);
       await expectBlock(ctx, { x: 0, y: 71, z: 0 }, "bonded:repair_bench", 3000);
       await ctx.commands.batch([
@@ -549,10 +549,10 @@ describe("Bonded gameplay", () => {
       await ctx.commands.batch([
         "/clear @s",
         "/gamemode survival @s",
-        "/tp @s 0 72 0",
         "/fill -3 70 -3 6 70 3 minecraft:stone replace",
         "/fill -3 71 -3 6 76 3 minecraft:air replace",
         "/setblock 0 71 0 minecraft:grass_block",
+        "/tp @s 0 72 0",
       ]);
       await expectBlock(ctx, { x: 0, y: 71, z: 0 }, "minecraft:grass_block", 3000);
       await ctx.commands.run("/setblock 4 71 0 bonded:tool_bench");

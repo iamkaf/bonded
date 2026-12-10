@@ -204,13 +204,14 @@ describe("Bonded compatibility gear rules", () => {
 });
 
 async function prepareArena(ctx: TeaKitTestContext): Promise<void> {
-  await ctx.player.reset({ gameMode: "survival", inventory: "clear" });
   await ctx.commands.batch([
     "/fill -3 70 -3 4 75 2 minecraft:air replace",
     "/fill -3 70 -3 4 70 2 minecraft:stone replace",
     "/setblock 0 71 0 bonded:repair_bench",
     "/setblock 2 71 0 bonded:tool_bench",
   ]);
+  await ctx.player.teleport({ x: 0, y: 72, z: -1 });
+  await ctx.player.reset({ gameMode: "survival", inventory: "clear" });
 }
 
 async function cleanupArena(ctx: TeaKitTestContext): Promise<void> {

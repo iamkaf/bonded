@@ -113,9 +113,10 @@ describe("Bonded augments", () => {
 });
 
 async function prepare(ctx: TeaKitTestContext): Promise<void> {
-  await ctx.player.reset({ gameMode: "survival", inventory: "clear" });
   await ctx.world.clear({ x: -3, y: 69, z: -3 }, { x: 22, y: 75, z: 3 });
   await ctx.world.fill({ x: -3, y: 69, z: -3 }, { x: 22, y: 70, z: 3 }, "minecraft:stone");
+  await ctx.player.teleport({ x: 0, y: 71, z: -1 });
+  await ctx.player.reset({ gameMode: "survival", inventory: "clear" });
   await ctx.commands.run(`/scoreboard objectives remove ${SCOREBOARD}`, { requireSuccess: false });
   await ctx.commands.assert(`/scoreboard objectives add ${SCOREBOARD} dummy`);
 }

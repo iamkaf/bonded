@@ -16,10 +16,12 @@ describe("Bonded Nether block breaking", () => {
     try {
       await commands.batch([
         "/clear @s",
-        "/gamemode survival @s",
+        // The first teleport loads the Nether chunk for the fills; the second lands on the finished floor.
         "/execute in minecraft:the_nether run tp @s 0 121 -1",
         "/execute in minecraft:the_nether run fill -2 119 -3 2 124 2 minecraft:air replace",
         "/execute in minecraft:the_nether run fill -2 119 -3 2 119 2 minecraft:netherrack replace",
+        "/execute in minecraft:the_nether run tp @s 0 121 -1",
+        "/gamemode survival @s",
         "/item replace entity @s weapon.mainhand with minecraft:diamond_pickaxe",
       ]);
 

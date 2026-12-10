@@ -50,9 +50,9 @@ describe("Bonded Immersive Armors compatibility", () => {
 });
 
 async function prepareBench(ctx: TeaKitTestContext): Promise<void> {
-  await ctx.player.reset({ gameMode: "survival", inventory: "clear" });
   await ctx.world.clear({ x: -2, y: 70, z: -2 }, { x: 2, y: 74, z: 2 });
   await ctx.world.fill({ x: -2, y: 70, z: -2 }, { x: 2, y: 70, z: 2 }, "minecraft:stone");
   await ctx.world.setBlock(BENCH, "bonded:repair_bench");
   await ctx.player.teleport({ x: 0, y: 72, z: -1 });
+  await ctx.player.reset({ gameMode: "survival", inventory: "clear" });
 }

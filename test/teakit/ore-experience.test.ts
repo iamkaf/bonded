@@ -17,11 +17,11 @@ describe("Bonded ore experience", () => {
   test("awards experience when the player mines iron ore", async ({ commands, player, world }) => {
     try {
       await commands.assert("/bondeddebug critical-chance 0");
-      await player.reset({ gameMode: "survival", inventory: "clear" });
-      await player.teleport({ x: 0, y: 72, z: -1 });
       await world.clear({ x: -2, y: 70, z: -2 }, { x: 2, y: 74, z: 2 });
       await world.fill({ x: -2, y: 70, z: -2 }, { x: 2, y: 70, z: 2 }, "minecraft:stone");
       await world.setBlock({ x: 0, y: 71, z: 0 }, "minecraft:iron_ore");
+      await player.teleport({ x: 0, y: 72, z: -1 });
+      await player.reset({ gameMode: "survival", inventory: "clear" });
 
       await commands.assert(
         "/item replace entity @s weapon.mainhand with minecraft:iron_pickaxe[bonded:item_level={experience:0,maxExperience:1000,level:1,bond:0}]",
@@ -40,11 +40,11 @@ describe("Bonded ore experience", () => {
   test("triples experience on a critical and announces it", async ({ client, commands, player, runtime, world }) => {
     try {
       await commands.assert("/bondeddebug critical-chance 1");
-      await player.reset({ gameMode: "survival", inventory: "clear" });
-      await player.teleport({ x: 0, y: 72, z: -1 });
       await world.clear({ x: -2, y: 70, z: -2 }, { x: 2, y: 74, z: 2 });
       await world.fill({ x: -2, y: 70, z: -2 }, { x: 2, y: 70, z: 2 }, "minecraft:stone");
       await world.setBlock({ x: 0, y: 71, z: 0 }, "minecraft:iron_ore");
+      await player.teleport({ x: 0, y: 72, z: -1 });
+      await player.reset({ gameMode: "survival", inventory: "clear" });
 
       await commands.assert(
         "/item replace entity @s weapon.mainhand with minecraft:iron_pickaxe[bonded:item_level={experience:0,maxExperience:1000,level:1,bond:0}]",

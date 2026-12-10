@@ -95,8 +95,8 @@ describe("Bonded Weapons Expanded gear rules", () => {
     try {
       await ctx.player.reset({ gameMode: "survival", inventory: "clear" });
       await ctx.commands.batch([
-        "/fill -3 70 -3 4 75 2 minecraft:air replace",
         "/fill -3 70 -3 4 70 2 minecraft:stone replace",
+        "/fill -3 71 -3 4 75 2 minecraft:air replace",
         "/setblock 2 71 0 bonded:tool_bench",
         '/item replace entity @s weapon.mainhand with weaponsexpanded:iron_katana[minecraft:damage=23,minecraft:enchantments={"minecraft:sharpness":2},minecraft:custom_data={weapons_expanded_sentinel:1b},bonded:item_level={experience:0,maxExperience:1000,level:10,bond:512}]',
         "/item replace entity @s hotbar.1 with minecraft:diamond 1",

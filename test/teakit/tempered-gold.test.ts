@@ -29,11 +29,11 @@ describe("Bonded Tempered Gold", () => {
       await player.inventory().selectHotbar(0);
       await commands.batch([
         "/clear @s",
-        "/gamemode survival @s",
-        "/tp @s 0 72 -1",
         "/fill -2 70 -3 2 74 2 minecraft:air replace",
         "/fill -2 70 -3 2 70 2 minecraft:stone replace",
         "/setblock 0 71 0 bonded:tool_bench",
+        "/tp @s 0 72 -1",
+        "/gamemode survival @s",
       ]);
       await expect(async () => (await world.block({ x: 0, y: 71, z: 0 })).id)
         .toEventuallyEqual("bonded:tool_bench", { timeout: "3s" });

@@ -191,11 +191,11 @@ async function prepareBench(
   ctx: TeaKitTestContext,
   bench: "bonded:repair_bench" | "bonded:tool_bench",
 ): Promise<void> {
-  await ctx.player.reset({ gameMode: "survival", inventory: "clear" });
   await ctx.world.clear(TEST_MIN, TEST_MAX);
   await ctx.world.fill({ x: -2, y: 70, z: -2 }, { x: 2, y: 70, z: 2 }, "minecraft:stone");
   await ctx.world.setBlock(BENCH, bench);
   await ctx.player.teleport({ x: 0, y: 72, z: -1 });
+  await ctx.player.reset({ gameMode: "survival", inventory: "clear" });
 }
 
 async function cleanup(ctx: TeaKitTestContext): Promise<void> {

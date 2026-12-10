@@ -24,10 +24,11 @@ describe("Bonded bench effects", () => {
     let guiHidden = false;
 
     try {
-      await ctx.player.reset({ gameMode: "survival", inventory: "clear" });
       await ctx.commands.run("/gamerule announceAdvancements false");
       await ctx.world.clear(min, max);
       await ctx.world.fill({ x: -4, y: 69, z: -5 }, { x: 5, y: 69, z: 3 }, "minecraft:stone");
+      await ctx.player.teleport({ x: 1, y: 71, z: -4 });
+      await ctx.player.reset({ gameMode: "survival", inventory: "clear" });
       await ctx.world.setBlock({ x: 0, y: 70, z: 0 }, "bonded:repair_bench");
       await ctx.world.setBlock({ x: 1, y: 70, z: 0 }, "bonded:tool_bench");
       await ctx.commands.batch([
@@ -35,7 +36,6 @@ describe("Bonded bench effects", () => {
         "/item replace block 2 70 0 container.0 with minecraft:iron_ingot 1",
         "/item replace entity @s weapon.mainhand with minecraft:iron_pickaxe[minecraft:damage=24]",
       ]);
-      await ctx.player.teleport({ x: 1, y: 71, z: -4 });
       await ctx.client.lookAt({ x: 1, y: 70.8, z: 0 });
 
       await ctx.player.useBlockServer({ x: 0, y: 70, z: 0 }, { face: "up", hand: "main_hand" });

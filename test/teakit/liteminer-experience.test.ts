@@ -32,9 +32,10 @@ describe("Bonded Liteminer integration", () => {
 
     try {
       await ctx.client.keyState(96, false);
-      await ctx.player.reset({ gameMode: "survival", inventory: "clear" });
       await ctx.world.clear(min, max);
       await ctx.world.fill({ x: -2, y: 69, z: -2 }, { x: 5, y: 69, z: 8 }, "minecraft:stone");
+      await ctx.player.teleport({ x: 0, y: 70, z: -1 });
+      await ctx.player.reset({ gameMode: "survival", inventory: "clear" });
       await ctx.client.command("/liteminer shape set 0");
       await ctx.commands.assert("/bondeddebug critical-chance 0");
 
